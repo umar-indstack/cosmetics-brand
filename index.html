@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NOIR | Luxury Cosmetics</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root { --dark: #1c1412; --accent: #c9a227; --cream: #f8f6f2; --text: #2d2520; --muted: #7a6f66; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--text); line-height: 1.7; font-weight: 400; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 48px; }
+
+/* Header — minimal, centered feel */
+header { position: absolute; top: 0; left: 0; right: 0; z-index: 100; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 28px 48px; }
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--cream); text-decoration: none; letter-spacing: 0.35em; }
+.nav { display: flex; gap: 48px; list-style: none; }
+.nav a { color: rgba(248,246,242,0.9); text-decoration: none; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 400; transition: color 0.2s; }
+.nav a:hover { color: var(--accent); }
+
+/* Split hero — image left, text right */
+.hero-split { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh; }
+.hero-split .img { position: relative; min-height: 100vh; }
+.hero-split .img img { width: 100%; height: 100%; object-fit: cover; }
+.hero-split .content { display: flex; flex-direction: column; justify-content: center; padding: 80px 64px; background: var(--dark); color: var(--cream); }
+.hero-split .tag { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+.hero-split h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 5vw, 64px); font-weight: 700; line-height: 1.1; margin-bottom: 28px; letter-spacing: 0.02em; }
+.hero-split p { font-size: 16px; line-height: 1.8; opacity: 0.9; margin-bottom: 40px; max-width: 380px; font-weight: 300; }
+.hero-split .btn { display: inline-block; padding: 18px 0; border-bottom: 2px solid var(--accent); color: var(--accent); text-decoration: none; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; width: fit-content; transition: all 0.2s; }
+.hero-split .btn:hover { color: var(--cream); border-color: var(--cream); }
+
+/* Bento collection — mixed sizes */
+.bento-luxury { padding: 0; }
+.bento-luxury .grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 320px 320px; gap: 2px; }
+.bento-luxury .cell { position: relative; overflow: hidden; }
+.bento-luxury .cell img { width: 100%; height: 100%; object-fit: cover; }
+.bento-luxury .cell.lg { grid-column: span 2; grid-row: span 2; }
+.bento-luxury .cell .cap { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px 24px; background: linear-gradient(transparent, rgba(28,20,18,0.9)); color: var(--cream); }
+.bento-luxury .cell .cap h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.bento-luxury .cell .cap p { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+.bento-luxury .cell a { color: inherit; text-decoration: none; display: block; height: 100%; }
+
+/* Quote block — full width */
+.quote-block { padding: 120px 48px; text-align: center; background: var(--dark); color: var(--cream); }
+.quote-block blockquote { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 42px); font-weight: 500; font-style: italic; line-height: 1.4; max-width: 720px; margin: 0 auto 32px; }
+.quote-block .attr { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+
+/* Story — narrow column, large type */
+.story { padding: 100px 48px; }
+.story .wrap { max-width: 560px; margin: 0 auto; }
+.story .tag { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+.story h2 { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; color: var(--text); margin-bottom: 32px; line-height: 1.2; }
+.story p { font-size: 17px; color: var(--muted); line-height: 1.9; margin-bottom: 20px; }
+
+/* Values strip */
+.values { padding: 64px 48px; background: var(--cream); border-top: 1px solid rgba(0,0,0,0.06); }
+.values .wrap { display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; }
+.values .item { text-align: center; max-width: 200px; }
+.values .ico { font-size: 28px; margin-bottom: 16px; }
+.values h3 { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.values p { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+/* Testimonials — side by side */
+.testimonials { padding: 100px 48px; background: var(--dark); color: var(--cream); }
+.testimonials h2 { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 48px; }
+.test-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; max-width: 880px; margin: 0 auto; }
+.test-card { padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.1); }
+.test-card .quote { font-size: 18px; line-height: 1.7; font-style: italic; margin-bottom: 24px; opacity: 0.95; }
+.test-card .name { font-size: 12px; letter-spacing: 0.1em; color: var(--accent); }
+
+/* FAQ */
+.faq { padding: 80px 48px; background: var(--cream); }
+.faq h2 { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 40px; }
+.faq-list { max-width: 600px; margin: 0 auto; }
+.faq-item { padding: 24px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.faq-item h4 { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 10px; }
+.faq-item p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+
+/* Footer — minimal */
+footer { background: var(--dark); color: var(--cream); padding: 56px 48px 28px; }
+.footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 32px; margin-bottom: 32px; }
+.footer .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--accent); text-decoration: none; letter-spacing: 0.3em; }
+.footer .links { display: flex; gap: 40px; list-style: none; }
+.footer .links a { color: rgba(248,246,242,0.7); text-decoration: none; font-size: 12px; letter-spacing: 0.1em; transition: color 0.2s; }
+.footer .links a:hover { color: var(--accent); }
+.footer .copy { text-align: center; font-size: 11px; color: rgba(248,246,242,0.4); letter-spacing: 0.05em; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+@media (max-width: 1024px) {
+  .hero-split { grid-template-columns: 1fr; }
+  .hero-split .content { padding: 60px 40px; }
+  .hero-split .img { min-height: 50vh; }
+  .bento-luxury .grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: 280px 280px 280px; }
+  .bento-luxury .cell.lg { grid-column: span 2; grid-row: span 1; }
+}
+@media (max-width: 768px) {
+  .wrap { padding: 0 24px; }
+  header .wrap { padding: 20px 24px; }
+  .nav { display: none; }
+  .logo { color: var(--dark); }
+  .quote-block { padding: 80px 24px; }
+  .story { padding: 64px 24px; }
+  .test-grid { grid-template-columns: 1fr; }
+  .values .wrap { gap: 40px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">NOIR</a>
+    <ul class="nav">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#shop">Shop</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero-split">
+  <div class="img">
+    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1200&q=80" alt="NOIR collection">
+  </div>
+  <div class="content">
+    <p class="tag">Autumn 2026</p>
+    <h1>Bold. Unapologetic. You.</h1>
+    <p>Luxury colour that speaks. Meet the new lip and eye collection — high pigment, long wear, skin-loving.</p>
+    <a class="btn" href="#collection">Explore the Collection</a>
+  </div>
+</section>
+
+<section class="bento-luxury" id="collection">
+  <div class="grid">
+    <div class="cell lg">
+      <a href="#">
+        <img src="https://www.grunge.com/img/gallery/a-case-study-uncovered-the-only-known-human-to-change-their-pupil-size-on-command/intro-1666630585.jpg" alt="Eyes">
+        <div class="cap">
+          <h3>Eyes that Command</h3>
+          <p>Shop Eyeshadow</p>
+        </div>
+      </a>
+    </div>
+    <div class="cell">
+      <a href="#">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&q=80" alt="Lips">
+        <div class="cap">
+          <h3>Lips that Last</h3>
+          <p>Shop Lips</p>
+        </div>
+      </a>
+    </div>
+    <div class="cell">
+      <a href="#">
+        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500&q=80" alt="Skincare">
+        <div class="cap">
+          <h3>Skin Prep</h3>
+          <p>Primers &amp; Base</p>
+        </div>
+      </a>
+    </div>
+    <div class="cell">
+      <a href="#">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=500&q=80" alt="Look">
+        <div class="cap">
+          <h3>The Look</h3>
+          <p>Editorial</p>
+        </div>
+      </a>
+    </div>
+    <div class="cell">
+      <a href="#">
+        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=500&q=80" alt="Gift">
+        <div class="cap">
+          <h3>Gift Sets</h3>
+          <p>Curated</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="quote-block">
+  <blockquote>"Colour that performs. We didn’t compromise on pigment, wear, or conscience."</blockquote>
+  <p class="attr">— NOIR</p>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <p class="tag">Our Story</p>
+    <h2>Luxury Without Compromise</h2>
+    <p>NOIR was born from a simple idea: colour that performs. We spent years perfecting formulas that are high-pigment, long-wear, and kind to skin. Every product is cruelty-free and made with the same attention to detail we’d want for ourselves.</p>
+    <p>From our first lipstick to the full collection today, we’ve stayed true to bold, unapologetic beauty. Yours.</p>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <div class="item"><div class="ico">✨</div><h3>Luxury Formula</h3><p>High-pigment, long-wear, skin-loving ingredients.</p></div>
+    <div class="item"><div class="ico">🌿</div><h3>Cruelty-Free</h3><p>Never tested on animals. Always ethical.</p></div>
+    <div class="item"><div class="ico">📦</div><h3>Free Shipping</h3><p>On orders over ₹2,500. Gift wrap available.</p></div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <h2>Voices</h2>
+    <div class="test-grid">
+      <div class="test-card">
+        <p class="quote">"The eyeshadow palette is insane — blendable, pigmented, and it lasts all night. Worth every rupee."</p>
+        <div class="name">— Sana, Mumbai</div>
+      </div>
+      <div class="test-card">
+        <p class="quote">"Finally a red lip that doesn’t feather. NOIR gets it right."</p>
+        <div class="name">— Diya, Bangalore</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h4>Are NOIR products cruelty-free?</h4>
+        <p>Yes. We are certified cruelty-free and do not test on animals anywhere.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Where do you ship?</h4>
+        <p>We ship across India. Free shipping on orders over ₹2,500.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What is your return policy?</h4>
+        <p>Unopened products can be returned within 14 days. Contact us for a return label.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <a href="#" class="logo">NOIR</a>
+      <p style="font-size:13px; opacity:0.6; margin-top:12px;">Luxury cosmetics. Bold colour. Your rules.</p>
+    </div>
+    <ul class="links">
+      <li><a href="#">Collection</a></li>
+      <li><a href="#">Story</a></li>
+      <li><a href="mailto:hello@noirbeauty.com">Contact</a></li>
+    </ul>
+  </div>
+  <p class="copy">© 2026 NOIR. All rights reserved.</p>
+</footer>
+</body>
+</html>
